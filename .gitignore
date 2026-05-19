@@ -1,0 +1,43 @@
+# ===== 密钥 / 本地配置（绝不提交）=====
+# 真实环境变量（含 PUSHPLUS_TOKEN）
+.env
+.env.*
+# 但模板要提交，供他人参考
+!.env.example
+
+# Claude Code 机器本地配置 —— 含明文 token 等，按约定不入库
+.claude/settings.local.json
+
+# Claude Code 本地工作指引（含本机路径，仅本地用，不公开）
+CLAUDE.md
+
+# ===== 构建产物 =====
+build/
+DerivedData/
+*.moved-aside
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# ===== Xcode 用户态（团队/机器相关，不共享）=====
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad
+*.xcscmblueprint
+# 注意：xcshareddata/（共享 scheme）需要提交，故不在此忽略
+
+# ===== Swift Package Manager =====
+.swiftpm/
+.build/
+
+# ===== 签名相关（防止误提交个人证书 / 描述文件）=====
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.cer
+*.certSigningRequest
+
+# ===== macOS =====
+.DS_Store
+*.swp
+*~
