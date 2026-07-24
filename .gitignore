@@ -8,8 +8,9 @@
 # Claude Code 机器本地配置 —— 含明文 token 等，按约定不入库
 .claude/settings.local.json
 
-# Claude Code 本地工作指引（含本机路径，仅本地用，不公开）
+# Claude Code / Codex 本地工作指引（含本机路径，仅本地用，不公开）
 CLAUDE.md
+AGENTS.md
 
 # ===== 构建产物 =====
 build/

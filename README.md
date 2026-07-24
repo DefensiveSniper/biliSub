@@ -77,3 +77,7 @@ cp .env.example .env
 - 不登录、不读取 cookie、不收集任何用户数据
 - 所有数据仅本地：订阅列表在 `~/Library/Application Support/biliSub/`，直播快照与封面走 App Group
 - PushPlus token 仅存于本地 `.env`，不入库
+
+## 友情链接
+
+- [LINUX DO](https://linux.do)
