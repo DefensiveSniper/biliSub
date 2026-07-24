@@ -1,6 +1,7 @@
 import Foundation
 
-/// 读取主 App 的 `embedded.provisionprofile`，返回剩余天数（整数向下取整）
+/// 读取当前 bundle（主 App 或 widget appex）的 `embedded.provisionprofile`，返回剩余天数（整数向下取整）
+/// 同时编译进两个 target；两者同一次构建签发，到期时间只差秒级
 enum ProfileExpiry {
 
     /// nil = 无法读取（未签名 / 文件缺失 / 解析失败）
@@ -11,9 +12,10 @@ enum ProfileExpiry {
     }
 
     static func expirationDate() -> Date? {
-        guard let url = Bundle.main.url(forResource: "embedded", withExtension: "provisionprofile"),
-              let data = try? Data(contentsOf: url)
-        else { return nil }
+        // macOS bundle 的 profile 在 Contents/ 根目录（不在 Resources/ 搜索路径内），
+        // url(forResource:) 找不到它，必须按固定相对路径直读
+        let url = Bundle.main.bundleURL.appendingPathComponent("Contents/embedded.provisionprofile")
+        guard let data = try? Data(contentsOf: url) else { return nil }
 
         // provisionprofile 是 CMS 签名过的 plist。找 <plist> ... </plist> 区间即可。
         guard let startRange = data.range(of: Data("<?xml".utf8)),

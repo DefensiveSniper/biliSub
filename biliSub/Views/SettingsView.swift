@@ -6,6 +6,7 @@ struct SettingsView: View {
     @EnvironmentObject var poller: LivePoller
     @ObservedObject private var browser = BrowserPreference.shared
     @ObservedObject private var pushPlus = PushPlusClient.shared
+    @ObservedObject private var loginItem = LoginItem.shared
 
     @State private var input: String = ""
     @State private var isAdding = false
@@ -13,10 +14,19 @@ struct SettingsView: View {
     @State private var selection: Set<Int> = []
     @State private var pushTestStatus: String?
     @State private var isPushing = false
+    @State private var renewStarted = false
+    @State private var renewStatus: String?
 
     private let client = BiliClient()
 
     var body: some View {
+        ScrollView {
+            settingsContent
+        }
+        .frame(minWidth: 560, minHeight: 480)
+    }
+
+    private var settingsContent: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("直播订阅").font(.title2).bold()
 
@@ -73,13 +83,20 @@ struct SettingsView: View {
                 .onMove { source, dest in store.move(from: source, to: dest) }
             }
             .listStyle(.inset)
-            .frame(minHeight: 220)
+            // ScrollView 内嵌套 List 需要确定高度，避免布局歧义；列表自身可滚动
+            .frame(height: 240)
 
             Divider()
             browserPicker
 
             Divider()
+            launchSection
+
+            Divider()
             pushPlusSection
+
+            Divider()
+            signingSection
 
             HStack {
                 Spacer()
@@ -89,7 +106,74 @@ struct SettingsView: View {
             }
         }
         .padding(16)
-        .frame(minWidth: 560, minHeight: 540)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    // MARK: - 开机自启动
+
+    private var launchSection: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text("开机自启动").font(.headline)
+                Spacer()
+                Toggle("登录时启动", isOn: Binding(
+                    get: { loginItem.isEnabled },
+                    set: { loginItem.setEnabled($0) }
+                ))
+                .toggleStyle(.switch)
+                .controlSize(.small)
+            }
+            if loginItem.requiresApproval {
+                Text("已被系统阻止：请到「系统设置 → 通用 → 登录项与扩展」里允许 biliSub")
+                    .font(.caption).foregroundStyle(.orange)
+            } else if let err = loginItem.lastError {
+                Text("⚠ \(err)").font(.caption).foregroundStyle(.orange).lineLimit(2)
+            }
+            Text("App 未运行时不会轮询：Widget 停在过期状态，也不会有开播通知。")
+                .font(.caption2).foregroundStyle(.tertiary)
+        }
+    }
+
+    // MARK: - 签名续签
+
+    private var signingSection: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text("签名续签").font(.headline)
+                Spacer()
+                if let days = ProfileExpiry.daysRemaining() {
+                    Label("剩余 \(days) 天", systemImage: days <= 2 ? "exclamationmark.triangle.fill" : "key.fill")
+                        .font(.caption)
+                        .foregroundStyle(days <= 2 ? .orange : .secondary)
+                } else {
+                    Text("无法读取签名信息").font(.caption).foregroundStyle(.orange)
+                }
+            }
+            HStack(spacing: 8) {
+                Button(renewStarted ? "续签中…" : "立即续签") { startRenew() }
+                    .disabled(renewStarted)
+                if renewStarted { ProgressView().controlSize(.small) }
+                Spacer()
+                if let expire = ProfileExpiry.expirationDate() {
+                    Text("到期：\(expire.formatted(date: .abbreviated, time: .shortened))")
+                        .font(.caption2).foregroundStyle(.tertiary)
+                }
+            }
+            if let s = renewStatus {
+                Text(s).font(.caption).foregroundStyle(s.hasPrefix("⏳") ? Color.secondary : Color.orange)
+            }
+            Text("App 运行期间签名满 1 天会自动重建续签；此按钮用于手动触发。")
+                .font(.caption2).foregroundStyle(.tertiary)
+        }
+    }
+
+    private func startRenew() {
+        if AutoRenewalScheduler.renewNow() {
+            renewStarted = true
+            renewStatus = "⏳ 已在后台开始构建续签（约 1–2 分钟），成功后 App 会自动重启"
+        } else {
+            renewStatus = "✗ 找不到 build.sh（路径配置失效），请在仓库目录手动运行 ./build.sh --auto"
+        }
     }
 
     // MARK: - PushPlus 微信推送

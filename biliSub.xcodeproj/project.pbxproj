@@ -22,10 +22,13 @@
 		B1000013 /* BrowserPreference.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000027 /* BrowserPreference.swift */; };
 		B1000014 /* PushPlusClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000028 /* PushPlusClient.swift */; };
 		B1000015 /* Env.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000029 /* Env.swift */; };
+		B1000016 /* AutoRenewalScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000030 /* AutoRenewalScheduler.swift */; };
+		B1000017 /* LoginItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000031 /* LoginItem.swift */; };
 		B2000001 /* biliSubWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001 /* biliSubWidgetBundle.swift */; };
 		B2000002 /* biliSubWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000002 /* biliSubWidget.swift */; };
 		B2000003 /* SharedConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3000001 /* SharedConstants.swift */; };
 		B2000004 /* LiveSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3000002 /* LiveSnapshot.swift */; };
+		B2000007 /* ProfileExpiry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000026 /* ProfileExpiry.swift */; };
 		B2000005 /* biliSubWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = WPROD /* biliSubWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		B2000006 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1000002 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -59,12 +62,6 @@
 		A1000002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A1000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A1000004 /* biliSub.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = biliSub.entitlements; sourceTree = "<group>"; };
-		A2000001 /* biliSubWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = biliSubWidgetBundle.swift; sourceTree = "<group>"; };
-		A2000002 /* biliSubWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = biliSubWidget.swift; sourceTree = "<group>"; };
-		A2000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A2000004 /* biliSubWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = biliSubWidget.entitlements; sourceTree = "<group>"; };
-		A3000001 /* SharedConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedConstants.swift; sourceTree = "<group>"; };
-		A3000002 /* LiveSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveSnapshot.swift; sourceTree = "<group>"; };
 		A1000010 /* BiliClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiliClient.swift; sourceTree = "<group>"; };
 		A1000020 /* Subscription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Subscription.swift; sourceTree = "<group>"; };
 		A1000021 /* SubscriptionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionStore.swift; sourceTree = "<group>"; };
@@ -76,6 +73,14 @@
 		A1000027 /* BrowserPreference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserPreference.swift; sourceTree = "<group>"; };
 		A1000028 /* PushPlusClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushPlusClient.swift; sourceTree = "<group>"; };
 		A1000029 /* Env.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Env.swift; sourceTree = "<group>"; };
+		A1000030 /* AutoRenewalScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoRenewalScheduler.swift; sourceTree = "<group>"; };
+		A1000031 /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItem.swift; sourceTree = "<group>"; };
+		A2000001 /* biliSubWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = biliSubWidgetBundle.swift; sourceTree = "<group>"; };
+		A2000002 /* biliSubWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = biliSubWidget.swift; sourceTree = "<group>"; };
+		A2000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A2000004 /* biliSubWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = biliSubWidget.entitlements; sourceTree = "<group>"; };
+		A3000001 /* SharedConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedConstants.swift; sourceTree = "<group>"; };
+		A3000002 /* LiveSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveSnapshot.swift; sourceTree = "<group>"; };
 		APROJ /* biliSub.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = biliSub.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		WPROD /* biliSubWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = biliSubWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -112,12 +117,31 @@
 			path = biliSub;
 			sourceTree = "<group>";
 		};
+		MAINGROUP = {
+			isa = PBXGroup;
+			children = (
+				APPGROUP /* biliSub */,
+				SHAREDGROUP /* Shared */,
+				WIDGETGROUP /* biliSubWidget */,
+				PRODGROUP /* Products */,
+			);
+			sourceTree = "<group>";
+		};
 		MODELSGROUP /* Models */ = {
 			isa = PBXGroup;
 			children = (
 				A1000020 /* Subscription.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		PRODGROUP /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				APROJ /* biliSub.app */,
+				WPROD /* biliSubWidget.appex */,
+			);
+			name = Products;
 			sourceTree = "<group>";
 		};
 		SERVICESGROUP /* Services */ = {
@@ -132,35 +156,10 @@
 				A1000027 /* BrowserPreference.swift */,
 				A1000028 /* PushPlusClient.swift */,
 				A1000029 /* Env.swift */,
+				A1000030 /* AutoRenewalScheduler.swift */,
+				A1000031 /* LoginItem.swift */,
 			);
 			path = Services;
-			sourceTree = "<group>";
-		};
-		VIEWSGROUP /* Views */ = {
-			isa = PBXGroup;
-			children = (
-				A1000022 /* SettingsView.swift */,
-			);
-			path = Views;
-			sourceTree = "<group>";
-		};
-		MAINGROUP = {
-			isa = PBXGroup;
-			children = (
-				APPGROUP /* biliSub */,
-				SHAREDGROUP /* Shared */,
-				WIDGETGROUP /* biliSubWidget */,
-				PRODGROUP /* Products */,
-			);
-			sourceTree = "<group>";
-		};
-		PRODGROUP /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				APROJ /* biliSub.app */,
-				WPROD /* biliSubWidget.appex */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 		SHAREDGROUP /* Shared */ = {
@@ -170,6 +169,14 @@
 				A3000002 /* LiveSnapshot.swift */,
 			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		VIEWSGROUP /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A1000022 /* SettingsView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 		WIDGETGROUP /* biliSubWidget */ = {
@@ -297,6 +304,8 @@
 				B1000013 /* BrowserPreference.swift in Sources */,
 				B1000014 /* PushPlusClient.swift in Sources */,
 				B1000015 /* Env.swift in Sources */,
+				B1000016 /* AutoRenewalScheduler.swift in Sources */,
+				B1000017 /* LoginItem.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -308,6 +317,7 @@
 				B2000002 /* biliSubWidget.swift in Sources */,
 				B2000003 /* SharedConstants.swift in Sources */,
 				B2000004 /* LiveSnapshot.swift in Sources */,
+				B2000007 /* ProfileExpiry.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -334,7 +344,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = XSM4UPR99K;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -366,7 +376,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = XSM4UPR99K;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -513,7 +523,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = XSM4UPR99K;
 				ENABLE_APP_SANDBOX = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = biliSubWidget/Info.plist;
@@ -541,7 +551,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = XSM4UPR99K;
 				ENABLE_APP_SANDBOX = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = biliSubWidget/Info.plist;

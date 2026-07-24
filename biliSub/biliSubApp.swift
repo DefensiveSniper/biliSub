@@ -27,6 +27,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        LoginItem.shared.syncOnLaunch()
+        AutoRenewalScheduler.start()
         Notifier.requestAuthorizationIfNeeded()
         poller.start()
     }
@@ -54,7 +56,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
             let hosting = NSHostingController(rootView: content)
             let window = NSWindow(contentViewController: hosting)
             window.title = "biliSub 订阅管理"
-            window.setContentSize(NSSize(width: 560, height: 460))
+            window.setContentSize(NSSize(width: 560, height: 680))
             window.styleMask = [.titled, .closable, .resizable]
             window.isReleasedWhenClosed = false
             window.center()
@@ -124,7 +126,7 @@ struct MenuBarContentView: View {
                     Label("签名 \(days)d", systemImage: days <= 2 ? "exclamationmark.triangle.fill" : "key.fill")
                         .font(.caption2)
                         .foregroundStyle(days <= 2 ? .orange : .secondary)
-                        .help("embedded.provisionprofile 到期倒计时。build.sh --install-schedule 可每 6 天自动续签。")
+                        .help("embedded.provisionprofile 到期倒计时。App 运行期间每天自动重建续签；若长期未运行导致签名过期，手动跑一次 ./build.sh --auto 即可恢复。")
                 }
                 Text(snap.generatedAt.formatted(date: .omitted, time: .standard))
                     .font(.caption2).foregroundStyle(.tertiary)

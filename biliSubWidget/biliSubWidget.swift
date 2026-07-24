@@ -90,6 +90,7 @@ private struct SmallView: View {
             Text(snap.generatedAt.formatted(date: .omitted, time: .shortened))
                 .font(.system(size: 9))
                 .foregroundStyle(.tertiary)
+            SignatureCountdown(fontSize: 9)
         }
         .padding(12)
         // systemSmall 不支持 Link，整块用 widgetURL；有在播优先跳首个直播间，否则仅唤起主 App
@@ -109,9 +110,12 @@ private struct MediumView: View {
                 Text("直播订阅 · \(snap.liveCount)/\(snap.rooms.count)")
                     .font(.system(size: 12, weight: .bold))
                 Spacer()
-                Text(snap.generatedAt.formatted(date: .omitted, time: .shortened))
-                    .font(.system(size: 10))
-                    .foregroundStyle(.tertiary)
+                VStack(alignment: .trailing, spacing: 1) {
+                    Text(snap.generatedAt.formatted(date: .omitted, time: .shortened))
+                        .font(.system(size: 10))
+                        .foregroundStyle(.tertiary)
+                    SignatureCountdown(fontSize: 9)
+                }
             }
 
             if let err = snap.errorMessage {
@@ -179,9 +183,12 @@ private struct LargeView: View {
                 Spacer(minLength: 0)
             }
 
-            Text("更新于 \(snap.generatedAt.formatted(date: .omitted, time: .shortened))")
-                .font(.system(size: 10))
-                .foregroundStyle(.tertiary)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("更新于 \(snap.generatedAt.formatted(date: .omitted, time: .shortened))")
+                    .font(.system(size: 10))
+                    .foregroundStyle(.tertiary)
+                SignatureCountdown(fontSize: 9)
+            }
         }
         .padding(14)
     }
@@ -228,6 +235,23 @@ private struct LiveRowView: View {
 
 /// B 站品牌色（#FB7299）
 private let bilibiliPink = Color(red: 0xFB/255.0, green: 0x72/255.0, blue: 0x99/255.0)
+
+/// 签名剩余天数。读取本 appex 自己的 embedded.provisionprofile——
+/// 与主 App 同一次构建签发，到期时间只差秒级，可代表整个安装包
+private struct SignatureCountdown: View {
+    var fontSize: CGFloat = 9
+    var body: some View {
+        if let days = ProfileExpiry.daysRemaining() {
+            HStack(spacing: 3) {
+                Image(systemName: days <= 2 ? "exclamationmark.triangle.fill" : "key.fill")
+                    .font(.system(size: fontSize - 1))
+                Text("签名 \(days)d")
+                    .font(.system(size: fontSize, weight: .medium))
+            }
+            .foregroundStyle(days <= 2 ? AnyShapeStyle(.orange) : AnyShapeStyle(.tertiary))
+        }
+    }
+}
 
 private struct AvatarThumb: View {
     let uid: Int64
